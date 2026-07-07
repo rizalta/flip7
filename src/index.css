@@ -1,0 +1,139 @@
+/* Dark Casino Theme for Flip 7 */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+
+  /* Color Palette */
+  --bg-deep: #090a10;
+  --bg-card: rgba(22, 25, 43, 0.7);
+  --bg-surface: #121522;
+  --border-neon: rgba(157, 78, 221, 0.2);
+  --border-neon-glow: rgba(157, 78, 221, 0.4);
+  
+  --primary: #9d4edd;
+  --primary-glow: rgba(157, 78, 221, 0.5);
+  --primary-hover: #b5179e;
+
+  --secondary: #00f5d4;
+  --secondary-glow: rgba(0, 245, 212, 0.4);
+
+  --danger: #ff2a6d;
+  --danger-glow: rgba(255, 42, 109, 0.4);
+
+  --warning: #ffb703;
+  --warning-glow: rgba(255, 183, 3, 0.4);
+
+  --info: #059669;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --shadow-lg: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 15px var(--primary-glow);
+  
+  font-family: var(--font-sans);
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #151829 0%, #090a10 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 1.5rem;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+    border-color: rgba(157, 78, 221, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(157, 78, 221, 0.6);
+    border-color: rgba(157, 78, 221, 0.8);
+  }
+}
+
+@keyframes bounceCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes cardDrawAnim {
+  from {
+    transform: translateY(-100px) rotate(-10deg) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bustAnim {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); filter: brightness(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulseRedGlow {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(255, 42, 109, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 42, 109, 0.6);
+  }
+}
+
+.anim-draw {
+  animation: cardDrawAnim 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+.anim-bust {
+  animation: bustAnim 0.4s ease-in-out;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Common Interactive Styles */
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
